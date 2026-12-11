@@ -24,6 +24,30 @@
           "value": "本题要确定作者报告的第二玩家获胜现象是否会在模拟范围之外再次出现。必胜要求应对第一玩家的每一种合法选择。"
         }
       },
+      "review": {
+        "boundary_cases": "Twenty-five and the previously reported eighteen lie outside the target. An eligible initial state admits a merge of adjacent ones. The terminal first-player turn succeeds and the terminal second-player turn has no constructor. The source’s summary of the smallest sizes includes the singleton boundary, where the displayed move rules give no first move.",
+        "correspondence": {
+          "conclusion": "There exists such an initial size for which Player Two can force a win. Player One has universal legal replies, and Player Two chooses a legal winning continuation.",
+          "correspondence": "The five constructors reproduce the five local moves in order. The two winning constructors encode alternation and normal-play terminal outcomes, using the paper’s finite-play setting.",
+          "definitions": "Definition One point Two specifies adjacent replacements in an ordered Fibonacci list. The Lean state uses natural indices whose values are the Fibonacci terms at successor indices.",
+          "hypotheses": "The initial state contains the specified number of copies of the first Fibonacci term, the starting size is strictly above twenty-five, and Player One is to move first.",
+          "reviewer": "site-review--Hem71Bt-8MMKfcTdy8a37rZ77SdweAHo2buzpwrxp0",
+          "scope": "The frozen target is the second question under Optimal Strategy Characterization. The adjacent question asks for a strategy characterization across all sizes, and Conjecture One point Seven compares the lengths of complete paths.",
+          "source_statement": "Section Five on page fourteen asks whether further exceptions to the observed first-player advantage occur at larger scales. Section Four on page thirteen sets the upper limit of the reported simulations at twenty-five."
+        },
+        "dependencies": "The paper supplies the Fibonacci recurrence, the five moves, alternation, and the termination theorem. The Lean definition uses natural indices and lists. The recorded longest-game result concerns complete path lengths.",
+        "domains": "The starting size is a natural number above twenty-five. States are ordered lists of natural Fibonacci codes. Turn labels indicate which of the two players is to move.",
+        "evidence": {
+          "audit_sha256": "42c8e5709be7f7345de75a4c370553843e8c9524b647a5c050bf5beb88276077",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b825c1b6c2441d0545aec4a958c79bfce6c519c46a73e6b4dab097b7d5d65068"
+        },
+        "nonvacuity": "The domain contains twenty-six and larger starting sizes, and each initial state has at least one legal move. A terminal first-player position encountered later correctly gives a win for Player Two.",
+        "preparer": "site-publication-c36851c785e3f8b92ca0d54058df5d19f1e5b672",
+        "reviewer": "site-review--Hem71Bt-8MMKfcTdy8a37rZ77SdweAHo2buzpwrxp0",
+        "source_sha256": "6c0bfdde9fd793983cd842109154badcda6d673d273c7c2c002cfa8895955934",
+        "target_digest": "dbd4686ee757c6d65de61c2b655e5f1d5a8bd9fff476bcc75c807e458de40fc0"
+      },
       "source": {
         "authors": [
           "Ivan Bortnovskyi",
@@ -39,7 +63,7 @@
         "revision": "c36851c785e3f8b92ca0d54058df5d19f1e5b672",
         "sha256": "6c0bfdde9fd793983cd842109154badcda6d673d273c7c2c002cfa8895955934"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dbd4686ee757c6d65de61c2b655e5f1d5a8bd9fff476bcc75c807e458de40fc0"
     }
   }

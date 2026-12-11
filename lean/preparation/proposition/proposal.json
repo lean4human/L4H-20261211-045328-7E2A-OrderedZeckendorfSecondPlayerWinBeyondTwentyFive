@@ -1,0 +1,140 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a positive integer $n>25$ such that Player Two can force a win from the ordered list of $n$ copies of $F_1$, with Player One moving first? A winning strategy must succeed against every sequence of legal choices made by Player One.",
+      "id": "initial-size-and-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ n : Nat, 25 < n ∧ OrderedZeckendorfSecondWins false (List.replicate n 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F_1=1$, $F_2=2$, and $F_{i+2}=F_{i+1}+F_i$ for every $i\\geq 1$. A state is an ordered list of these Fibonacci numbers.",
+      "id": "fibonacci-index-encoding",
+      "lean_fragment": "-- Index zero represents F_1, and index one represents F_2.\ninductive OrderedZeckendorfMove : List Nat → List Nat → Prop where",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Merge $(F_i,F_{i+1})\\to F_{i+2}$ for $i\\geq 1$.",
+      "id": "merge-consecutive",
+      "lean_fragment": "  | merge (leftPart rightPart : List Nat) (i : Nat) :\n      OrderedZeckendorfMove (leftPart ++ [i, i + 1] ++ rightPart)\n        (leftPart ++ [i + 2] ++ rightPart)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. Merge ones $(F_1,F_1)\\to F_2$.",
+      "id": "merge-ones",
+      "lean_fragment": "  | mergeOnes (leftPart rightPart : List Nat) :\n      OrderedZeckendorfMove (leftPart ++ [0, 0] ++ rightPart) (leftPart ++ [1] ++ rightPart)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. Split $(F_i,F_i)\\to (F_{i-2},F_{i+1})$ for $i>2$.",
+      "id": "split-equal-higher",
+      "lean_fragment": "  | split (leftPart rightPart : List Nat) (i : Nat) :\n      OrderedZeckendorfMove (leftPart ++ [i + 2, i + 2] ++ rightPart)\n        (leftPart ++ [i, i + 3] ++ rightPart)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4. Split twos $(F_2,F_2)\\to (F_1,F_3)$.",
+      "id": "split-twos",
+      "lean_fragment": "  | splitTwos (leftPart rightPart : List Nat) :\n      OrderedZeckendorfMove (leftPart ++ [1, 1] ++ rightPart) (leftPart ++ [0, 2] ++ rightPart)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5. Switch $(F_i,F_j)\\to (F_j,F_i)$ for $i>j$.",
+      "id": "switch-inversion",
+      "lean_fragment": "  | switch (leftPart rightPart : List Nat) (i j : Nat) (outOfOrder : j < i) :\n      OrderedZeckendorfMove (leftPart ++ [i, j] ++ rightPart) (leftPart ++ [j, i] ++ rightPart)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The five legal moves replace the indicated adjacent pair in place, preserving the order of all entries outside it.",
+      "id": "local-replacement",
+      "lean_fragment": "inductive OrderedZeckendorfMove : List Nat → List Nat → Prop where\n  | merge (leftPart rightPart : List Nat) (i : Nat) :\n      OrderedZeckendorfMove (leftPart ++ [i, i + 1] ++ rightPart)\n        (leftPart ++ [i + 2] ++ rightPart)\n  | mergeOnes (leftPart rightPart : List Nat) :\n      OrderedZeckendorfMove (leftPart ++ [0, 0] ++ rightPart) (leftPart ++ [1] ++ rightPart)\n  | split (leftPart rightPart : List Nat) (i : Nat) :\n      OrderedZeckendorfMove (leftPart ++ [i + 2, i + 2] ++ rightPart)\n        (leftPart ++ [i, i + 3] ++ rightPart)\n  | splitTwos (leftPart rightPart : List Nat) :\n      OrderedZeckendorfMove (leftPart ++ [1, 1] ++ rightPart) (leftPart ++ [0, 2] ++ rightPart)\n  | switch (leftPart rightPart : List Nat) (i j : Nat) (outOfOrder : j < i) :\n      OrderedZeckendorfMove (leftPart ++ [i, j] ++ rightPart) (leftPart ++ [j, i] ++ rightPart)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A winning strategy must succeed against every sequence of legal choices made by Player One.",
+      "id": "first-player-universal",
+      "lean_fragment": "  | firstTurn (s : List Nat)\n      (allMoves : ∀ t, OrderedZeckendorfMove s t → OrderedZeckendorfSecondWins true t) :\n      OrderedZeckendorfSecondWins false s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Players alternate turns. A player with no legal move loses, so the last mover wins.",
+      "id": "second-player-choice",
+      "lean_fragment": "  | secondTurn (s t : List Nat) (legalMove : OrderedZeckendorfMove s t)\n      (winningContinuation : OrderedZeckendorfSecondWins false t) :\n      OrderedZeckendorfSecondWins true s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state with no legal move is terminal. Every play terminates by the authors' termination theorem.",
+      "id": "terminal-play",
+      "lean_fragment": "inductive OrderedZeckendorfSecondWins : Bool → List Nat → Prop where\n  -- The condition holds vacuously when Player One has no legal move.\n  | firstTurn (s : List Nat)\n      (allMoves : ∀ t, OrderedZeckendorfMove s t → OrderedZeckendorfSecondWins true t) :\n      OrderedZeckendorfSecondWins false s\n  | secondTurn (s t : List Nat) (legalMove : OrderedZeckendorfMove s t)\n      (winningContinuation : OrderedZeckendorfSecondWins false t) :\n      OrderedZeckendorfSecondWins true s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c36851c785e3f8b92ca0d54058df5d19f1e5b672",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the existence of a larger initial list of ones on which Player Two can force a win when Player One starts. The strategy must account for every legal first-player reply and choose a winning move whenever Player Two is to play.",
+      "credit": "Ivan Bortnovskyi, Michael Lucas, Steven J. Miller, Iana Vranesko, Ren Watson, and Cameron White introduced the ordered game, proved termination, and posed this question in the second part of the optimal strategy item in Section Five.",
+      "motivation": "The authors reported eighteen as the only starting size at which Player Two could force a win in their simulations through twenty-five. They ask whether there is another such size beyond that range.",
+      "statement": "Is there a positive integer $n>25$ such that Player Two can force a win from the ordered list of $n$ copies of $F_1$, with Player One moving first? A winning strategy must succeed against every sequence of legal choices made by Player One.\n\nThe authors report that $n=18$ was the sole second-player win found in their simulations through $n=25$. The question asks whether another such size occurs beyond that range.",
+      "title": "Can Player Two force a win in the ordered Zeckendorf game beyond twenty-five?"
+    },
+    "zh": {
+      "contribution": "形式化目标询问是否存在一个超过二十五的规模，使第二玩家在第一玩家先手的情况下，从由这么多个一组成的有序列表出发确保获胜。必胜策略要覆盖第一玩家每一种合法应手，并在第二玩家的每个回合选出一步可以继续确保获胜的走法。",
+      "credit": "Ivan Bortnovskyi、Michael Lucas、Steven J. Miller、Iana Vranesko、Ren Watson 和 Cameron White 提出了这个有序游戏，证明了终止性，并在论文第五节最优策略刻画条目中的第二问提出了本题。",
+      "motivation": "作者报告，在模拟到二十五的范围内，十八是他们发现的唯一能让第二玩家确保获胜的初始规模。他们追问超过该范围后是否还会出现这样的例外。",
+      "statement": "是否存在正整数 $n>25$，使得第二玩家从由 $n$ 个 $F_1$ 组成的有序列表出发，在第一玩家先手时能够确保获胜？无论第一玩家如何选择合法走法，必胜策略都必须保证第二玩家获胜。\n\n作者报告，在他们模拟到 $n=25$ 的范围内，$n=18$ 是发现的唯一一个第二玩家可以获胜的规模。本题问在该范围之外是否还有这样的规模。",
+      "title": "在规模超过二十五的有序 Zeckendorf 游戏中，第二玩家能否确保获胜？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045328-7E2A-OrderedZeckendorfSecondPlayerWinBeyondTwentyFive",
+  "review_scope": {
+    "boundary_cases": "Twenty-five and the previously reported eighteen lie outside the target. An eligible initial state admits a merge of adjacent ones. The terminal first-player turn succeeds and the terminal second-player turn has no constructor. The source’s summary of the smallest sizes includes the singleton boundary, where the displayed move rules give no first move.",
+    "correspondence": {
+      "conclusion": "There exists such an initial size for which Player Two can force a win. Player One has universal legal replies, and Player Two chooses a legal winning continuation.",
+      "correspondence": "The five constructors reproduce the five local moves in order. The two winning constructors encode alternation and normal-play terminal outcomes, using the paper’s finite-play setting.",
+      "definitions": "Definition One point Two specifies adjacent replacements in an ordered Fibonacci list. The Lean state uses natural indices whose values are the Fibonacci terms at successor indices.",
+      "hypotheses": "The initial state contains the specified number of copies of the first Fibonacci term, the starting size is strictly above twenty-five, and Player One is to move first.",
+      "reviewer": "site-review--Hem71Bt-8MMKfcTdy8a37rZ77SdweAHo2buzpwrxp0",
+      "scope": "The frozen target is the second question under Optimal Strategy Characterization. The adjacent question asks for a strategy characterization across all sizes, and Conjecture One point Seven compares the lengths of complete paths.",
+      "source_statement": "Section Five on page fourteen asks whether further exceptions to the observed first-player advantage occur at larger scales. Section Four on page thirteen sets the upper limit of the reported simulations at twenty-five."
+    },
+    "dependencies": "The paper supplies the Fibonacci recurrence, the five moves, alternation, and the termination theorem. The Lean definition uses natural indices and lists. The recorded longest-game result concerns complete path lengths.",
+    "domains": "The starting size is a natural number above twenty-five. States are ordered lists of natural Fibonacci codes. Turn labels indicate which of the two players is to move.",
+    "nonvacuity": "The domain contains twenty-six and larger starting sizes, and each initial state has at least one legal move. A terminal first-player position encountered later correctly gives a win for Player Two.",
+    "preparer": "site-publication-c36851c785e3f8b92ca0d54058df5d19f1e5b672",
+    "reviewer": "site-review--Hem71Bt-8MMKfcTdy8a37rZ77SdweAHo2buzpwrxp0",
+    "source_sha256": "6c0bfdde9fd793983cd842109154badcda6d673d273c7c2c002cfa8895955934",
+    "target_digest": "dbd4686ee757c6d65de61c2b655e5f1d5a8bd9fff476bcc75c807e458de40fc0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Bortnovskyi",
+      "Michael Lucas",
+      "Steven J. Miller",
+      "Iana Vranesko",
+      "Ren Watson",
+      "Cameron White"
+    ],
+    "locator": "The second question in the Optimal Strategy Characterization item in Section Five, page fourteen",
+    "path": "README.md",
+    "prior_credit": "The six authors posed the question about further exceptions after reporting the outcomes of their simulations and proving termination for the ordered game.",
+    "revision": "c36851c785e3f8b92ca0d54058df5d19f1e5b672",
+    "sha256": "6c0bfdde9fd793983cd842109154badcda6d673d273c7c2c002cfa8895955934"
+  },
+  "source_digest": "6c0bfdde9fd793983cd842109154badcda6d673d273c7c2c002cfa8895955934",
+  "sources": {
+    "README.md": {
+      "sha256": "6c0bfdde9fd793983cd842109154badcda6d673d273c7c2c002cfa8895955934"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Index zero represents F_1, and index one represents F_2.\ninductive OrderedZeckendorfMove : List Nat → List Nat → Prop where\n  | merge (leftPart rightPart : List Nat) (i : Nat) :\n      OrderedZeckendorfMove (leftPart ++ [i, i + 1] ++ rightPart)\n        (leftPart ++ [i + 2] ++ rightPart)\n  | mergeOnes (leftPart rightPart : List Nat) :\n      OrderedZeckendorfMove (leftPart ++ [0, 0] ++ rightPart) (leftPart ++ [1] ++ rightPart)\n  | split (leftPart rightPart : List Nat) (i : Nat) :\n      OrderedZeckendorfMove (leftPart ++ [i + 2, i + 2] ++ rightPart)\n        (leftPart ++ [i, i + 3] ++ rightPart)\n  | splitTwos (leftPart rightPart : List Nat) :\n      OrderedZeckendorfMove (leftPart ++ [1, 1] ++ rightPart) (leftPart ++ [0, 2] ++ rightPart)\n  | switch (leftPart rightPart : List Nat) (i j : Nat) (outOfOrder : j < i) :\n      OrderedZeckendorfMove (leftPart ++ [i, j] ++ rightPart) (leftPart ++ [j, i] ++ rightPart)\n\n-- The Boolean is true when Player Two is to move.\ninductive OrderedZeckendorfSecondWins : Bool → List Nat → Prop where\n  -- The condition holds vacuously when Player One has no legal move.\n  | firstTurn (s : List Nat)\n      (allMoves : ∀ t, OrderedZeckendorfMove s t → OrderedZeckendorfSecondWins true t) :\n      OrderedZeckendorfSecondWins false s\n  | secondTurn (s t : List Nat) (legalMove : OrderedZeckendorfMove s t)\n      (winningContinuation : OrderedZeckendorfSecondWins false t) :\n      OrderedZeckendorfSecondWins true s\n\ndef wishpool_target_prop : Prop :=\n  ∃ n : Nat, 25 < n ∧ OrderedZeckendorfSecondWins false (List.replicate n 0)\n",
+    "state": "preparing",
+    "target_digest": "dbd4686ee757c6d65de61c2b655e5f1d5a8bd9fff476bcc75c807e458de40fc0"
+  },
+  "target_id": "proposition"
+}
