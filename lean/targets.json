@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045328-7E2A-OrderedZeckendorfSecondPlayerWinBeyondTwentyFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there a positive integer $n>25$ such that Player Two can force a win from the ordered list of $n$ copies of $F_1$, with Player One moving first? A winning strategy must succeed against every sequence of legal choices made by Player One.\n\nThe authors report that $n=18$ was the sole second-player win found in their simulations through $n=25$. The question asks whether another such size occurs beyond that range.",
+          "title": "Can Player Two force a win in the ordered Zeckendorf game beyond twenty-five?",
+          "value": "The answer determines whether the reported second-player exception recurs beyond the range of the simulations. It concerns the ability to force a win against every reply in the ordered game."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $n>25$，使得第二玩家从由 $n$ 个 $F_1$ 组成的有序列表出发，在第一玩家先手时能够确保获胜？无论第一玩家如何选择合法走法，必胜策略都必须保证第二玩家获胜。\n\n作者报告，在他们模拟到 $n=25$ 的范围内，$n=18$ 是发现的唯一一个第二玩家可以获胜的规模。本题问在该范围之外是否还有这样的规模。",
+          "title": "在规模超过二十五的有序 Zeckendorf 游戏中，第二玩家能否确保获胜？",
+          "value": "本题要确定作者报告的第二玩家获胜现象是否会在模拟范围之外再次出现。必胜要求应对第一玩家的每一种合法选择。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Bortnovskyi",
+          "Michael Lucas",
+          "Steven J. Miller",
+          "Iana Vranesko",
+          "Ren Watson",
+          "Cameron White"
+        ],
+        "locator": "The second question in the Optimal Strategy Characterization item in Section Five, page fourteen",
+        "path": "README.md",
+        "prior_credit": "The six authors posed the question about further exceptions after reporting the outcomes of their simulations and proving termination for the ordered game.",
+        "revision": "c36851c785e3f8b92ca0d54058df5d19f1e5b672",
+        "sha256": "6c0bfdde9fd793983cd842109154badcda6d673d273c7c2c002cfa8895955934"
+      },
+      "state": "preparing",
+      "target_digest": "dbd4686ee757c6d65de61c2b655e5f1d5a8bd9fff476bcc75c807e458de40fc0"
+    }
+  }
 }
